@@ -98,6 +98,7 @@ public class TransactionService {
         return transaction;
     }
 
+    @Transactional
     public Transaction deposit(DepositDto dto, String idempotencyKey, String userId) {
         Account systemAccount = accountRepository.findFirstByOwnerType(AccountOwnerType.SYSTEM)
                 .orElseThrow(() -> new ResponseStatusException(

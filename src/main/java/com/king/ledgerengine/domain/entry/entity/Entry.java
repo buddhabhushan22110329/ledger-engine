@@ -1,5 +1,6 @@
 package com.king.ledgerengine.domain.entry.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.king.ledgerengine.domain.account.entity.Account;
 import com.king.ledgerengine.domain.entry.enums.EntryType;
 import com.king.ledgerengine.domain.transaction.entity.Transaction;
@@ -26,6 +27,7 @@ public class Entry {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    @JsonIgnore
     @JoinColumn(name = "transaction_id", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Transaction transaction;
